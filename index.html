@@ -4108,10 +4108,14 @@ body.bw .video-more-button:hover {
             <span class="blog-feature-kicker">New journal entry · Creative practice</span>
             <figure class="blog-feature-art">
               <img
-                src="assets/ss-logo-blog.webp"
-                alt="Silent Strokez official logo"
-                loading="lazy"
-                decoding="async"
+                src="./assets/silent-strokez-logo.svg"
+                alt="Silent Strokez — Dream, Draw, Inspire"
+                width="640"
+                height="640"
+                loading="eager"
+                decoding="sync"
+                fetchpriority="high"
+                onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/SILENT-STROKES/silent-strokez/main/assets/silent-strokez-logo.svg';"
               >
             </figure>
           </div>
