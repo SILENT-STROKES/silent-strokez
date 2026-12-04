@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-labelledby="title desc">
+<title id="title">Silent Strokez — Dream, Draw, Inspire</title>
+<desc id="desc">Red neon Sigma artist emblem holding a pencil and paintbrush above the Silent Strokez name.</desc>
+<defs>
+  <radialGradient id="bg" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="#17191d"/><stop offset=".65" stop-color="#050506"/><stop offset="1" stop-color="#000"/></radialGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#333a42"/><stop offset=".48" stop-color="#080a0d"/><stop offset="1" stop-color="#242b32"/></linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".25" stop-color="#ff7777"/><stop offset="1" stop-color="#ff101d"/></linearGradient>
+  <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.4"/></filter>
+</defs>
+<rect x="8" y="8" width="624" height="624" rx="38" fill="url(#bg)" stroke="#222" stroke-width="3"/>
+<g filter="url(#glow)" fill="none" stroke="#ff1725" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M206 62H436V144L386 110H280L336 190 280 270H386L436 236V300H206L263 190Z" stroke-width="8"/>
+  <path d="M206 62H436V144L386 110H280L336 190 280 270H386L436 236" stroke="#fff" stroke-width="2.4"/>
+</g>
+<!-- pencil -->
+<g transform="rotate(-7 110 270)" filter="url(#glow)">
+  <path d="M88 126 110 78 132 126V342H88Z" fill="#17191d" stroke="#ff2632" stroke-width="5"/>
+  <path d="M88 126 110 78 132 126Z" fill="#f3e5d7" stroke="#fff" stroke-width="2"/>
+  <path d="M110 78 104 100 116 100Z" fill="#17191d"/>
+  <path d="M88 145H132M88 332H132" stroke="#ff7777" stroke-width="4"/>
+</g>
+<!-- paintbrush -->
+<g transform="rotate(8 528 260)" filter="url(#glow)">
+  <path d="M510 166H546V404H510Z" fill="#17191d" stroke="#ff2632" stroke-width="5"/>
+  <path d="M510 166Q496 133 516 105L528 75 540 105Q560 135 546 166Z" fill="#17191d" stroke="#ff2632" stroke-width="5"/>
+  <path d="M528 84Q524 119 516 153" fill="none" stroke="#fff" stroke-width="2"/>
+  <path d="M508 178H548M510 193H546" stroke="#fff" stroke-width="3"/>
+</g>
+<!-- hood and shoulders -->
+<g stroke-linejoin="round">
+  <path d="M238 286Q270 248 320 246Q370 248 402 286L470 306Q500 322 512 372L486 472H154L128 372Q140 322 170 306Z" fill="#10151a" stroke="#ff2632" stroke-width="7" filter="url(#glow)"/>
+  <path d="M252 281Q320 322 388 281L420 333 390 438H250L220 333Z" fill="url(#metal)" stroke="#202b33" stroke-width="5"/>
+  <path d="M176 322Q220 300 258 318L290 370 258 442 180 426 150 374Z" fill="url(#metal)" stroke="#ff2835" stroke-width="5"/>
+  <path d="M464 322Q420 300 382 318L350 370 382 442 460 426 490 374Z" fill="url(#metal)" stroke="#ff2835" stroke-width="5"/>
+  <path d="M258 326Q320 356 382 326L368 410Q320 443 272 410Z" fill="#080b0f" stroke="#26313a" stroke-width="5"/>
+  <path d="M272 364Q320 384 368 364M280 398Q320 416 360 398" fill="none" stroke="#ff3440" stroke-width="5"/>
+  <path d="M198 342Q220 355 232 392M442 342Q420 355 408 392" fill="none" stroke="#00d8e9" stroke-width="6"/>
+  <path d="M180 414 212 435 238 425M460 414 428 435 402 425" fill="none" stroke="#00d8e9" stroke-width="5"/>
+</g>
+<!-- Sigma hood face -->
+<path d="M274 264Q320 282 366 264L352 322Q320 356 288 322Z" fill="#050609" stroke="#ff2632" stroke-width="5" filter="url(#glow)"/>
+<path d="M282 307 310 318 320 312 330 318 358 307 342 333 320 341 298 333Z" fill="#08090b" stroke="#ff3440" stroke-width="3"/>
+<path d="M291 310 312 318 320 314 328 318 349 310" fill="none" stroke="#fff" stroke-width="3"/>
+<!-- hands -->
+<g fill="#11161b" stroke="#ff2632" stroke-width="5" filter="url(#glow)">
+  <path d="M112 304Q94 290 91 314L96 359Q100 383 126 386L154 370 148 334Q143 309 126 316Z"/>
+  <path d="M528 304Q546 290 549 314L544 359Q540 383 514 386L486 370 492 334Q497 309 514 316Z"/>
+</g>
+<g fill="none" stroke="#00d9ed" stroke-width="4" stroke-linecap="round"><path d="M104 330 122 345 141 337M536 330 518 345 499 337"/></g>
+<!-- nameplate -->
+<g filter="url(#glow)">
+  <rect x="42" y="468" width="556" height="91" rx="17" fill="#08090b" stroke="#ff2632" stroke-width="7"/>
+  <rect x="54" y="480" width="532" height="67" rx="10" fill="none" stroke="#fff" stroke-width="2"/>
+  <text x="320" y="535" text-anchor="middle" fill="#fff" stroke="#ff4b55" stroke-width="1" font-family="Arial Black, Impact, sans-serif" font-size="48" font-weight="900" letter-spacing="1">SILENT STROKEZ</text>
+  <rect x="78" y="569" width="484" height="48" rx="13" fill="#070a0d" stroke="#ff2632" stroke-width="5"/>
+  <text x="320" y="601" text-anchor="middle" fill="#00eaff" font-family="Arial, sans-serif" font-size="25" font-weight="800" letter-spacing="3">DREAM • DRAW • INSPIRE</text>
+</g>
+</svg>
