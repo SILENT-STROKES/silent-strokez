@@ -4582,6 +4582,11 @@ body.bw .video-more-button:hover {
   .ss-access-panel input { accent-color:#b08b45; }
   html.ss-reduced-motion *, html.ss-reduced-motion *::before, html.ss-reduced-motion *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
   @media(max-width:600px) { .ss-settings-panel { right:max(10px,env(safe-area-inset-right,0px)) !important; bottom:max(10px,env(safe-area-inset-bottom,0px)) !important; max-width:calc(100vw - 20px) !important; } .ss-settings-content { width:min(340px,calc(100vw - 20px)); } .ss-access-row { align-items:flex-start; } }
+
+  body.bw > :not(.ss-settings-panel):not(#ssBackgroundAudio),
+  html.saved-bw-theme body > :not(.ss-settings-panel):not(#ssBackgroundAudio) {
+    filter: grayscale(1) !important;
+  }
 </style>
 <details class="ss-settings-panel" id="ssSettingsPanel">
   <summary aria-label="Open site settings">⚙ Settings</summary>

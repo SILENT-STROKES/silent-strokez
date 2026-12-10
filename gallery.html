@@ -25,7 +25,7 @@ body.bw .button:hover{background:var(--ink);color:var(--white)}
 .lightbox-close{position:absolute;top:16px;right:18px;width:46px;height:46px;border:1px solid #ffffff77;border-radius:50%;background:#171717;color:#fff;font:300 30px/1 Arial,sans-serif;cursor:pointer}
 .lightbox-close:hover{background:#fff;color:#111}</style><style id="silent-strokez-global-theme-toggle">
   /* Match the selected homepage appearance across this page too. */
-  body.bw { filter: grayscale(1) !important; }
+  body.bw > :not(.ss-settings-panel):not(#ssBackgroundAudio) { filter:grayscale(1) !important; }
 </style>
 <script>
   try {
@@ -35,7 +35,7 @@ body.bw .button:hover{background:var(--ink);color:var(--white)}
   } catch (error) {}
 </script>
 <style>
-  html.saved-bw-theme body { filter: grayscale(1) !important; }
+  html.saved-bw-theme body > :not(.ss-settings-panel):not(#ssBackgroundAudio) { filter:grayscale(1) !important; }
 </style>
 <!-- Silent Strokez multilingual website switcher -->
 
@@ -136,6 +136,11 @@ body.bw .button:hover{background:var(--ink);color:var(--white)}
   .ss-access-panel input { accent-color:#b08b45; }
   html.ss-reduced-motion *, html.ss-reduced-motion *::before, html.ss-reduced-motion *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
   @media(max-width:600px) { .ss-settings-panel { right:max(10px,env(safe-area-inset-right,0px)) !important; bottom:max(10px,env(safe-area-inset-bottom,0px)) !important; max-width:calc(100vw - 20px) !important; } .ss-settings-content { width:min(340px,calc(100vw - 20px)); } .ss-access-row { align-items:flex-start; } }
+
+  body.bw > :not(.ss-settings-panel):not(#ssBackgroundAudio),
+  html.saved-bw-theme body > :not(.ss-settings-panel):not(#ssBackgroundAudio) {
+    filter: grayscale(1) !important;
+  }
 </style>
 <details class="ss-settings-panel" id="ssSettingsPanel">
   <summary aria-label="Open site settings">⚙ Settings</summary>
