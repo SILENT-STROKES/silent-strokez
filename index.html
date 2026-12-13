@@ -4947,9 +4947,8 @@ body.bw .video-more-button:hover {
     pointer-events: none !important;
   }
   #home::before { z-index: 1 !important; }
-  #home > .hero,
-  #home .ss-global-sound-toggle { position: relative; z-index: 2 !important; }
-  #home .ss-global-sound-toggle { position: absolute !important; }
+  #home > .hero { position: relative; z-index: 2 !important; }
+  #home .ss-global-sound-toggle { position: absolute !important; z-index: 6 !important; pointer-events: auto !important; }
 </style>
 <script id="ss-home-video-playback-final-fix">
 (() => {
