@@ -4828,26 +4828,88 @@ body.bw .video-more-button:hover {
   const button = document.getElementById("ssGlobalSoundToggle");
   const video = document.getElementById("heroBackgroundVideo");
   if (!button || !video) return;
+
   const preferenceKey = "silentStrokezBackgroundMusic";
   let soundEnabled = false;
-  try { soundEnabled = localStorage.getItem(preferenceKey) === "on"; } catch (error) {}
+
   const updateButton = () => {
-      button.setAttribute("aria-pressed", String(soundEnabled));
-    button.setAttribute("aria-label", soundEnabled ? "Mute site sound" : "Unmute site sound");
-    button.title = soundEnabled ? "Mute site sound" : "Unmute site sound";
+    button.setAttribute("aria-pressed", String(soundEnabled));
+    button.setAttribute("aria-label", soundEnabled ? "Mute intro music" : "Play intro music");
+    button.title = soundEnabled ? "Mute intro music" : "Play intro music";
   };
-  const setSound = async (enabled) => {
-    soundEnabled = enabled;
-    document.querySelectorAll("audio, video").forEach(media => { media.muted = !soundEnabled; });
-    try { localStorage.setItem(preferenceKey, soundEnabled ? "on" : "off"); } catch (error) {}
+
+  const savePreference = (enabled) => {
+    try { localStorage.setItem(preferenceKey, enabled ? "on" : "off"); } catch (error) {}
+  };
+
+  const handlePlaybackFailure = () => {
+    soundEnabled = false;
+    video.defaultMuted = true;
+    video.muted = true;
+    video.setAttribute("muted", "");
+    savePreference(false);
     updateButton();
-    if (soundEnabled) { try { await video.play(); } catch (error) {} }
+    button.setAttribute("aria-label", "Intro music could not start. Tap to try again");
+    button.title = "Intro music could not start. Tap to try again";
   };
-  document.querySelectorAll("audio, video").forEach(media => { media.muted = !soundEnabled; });
-  video.volume = 0.35;
-  button.addEventListener("click", () => setSound(!soundEnabled));
-  updateButton();
-  video.play().catch(() => {});
+
+  const setSound = (enabled, save = true) => {
+    soundEnabled = Boolean(enabled);
+    video.defaultMuted = !soundEnabled;
+    video.volume = 0.75;
+
+    if (soundEnabled) video.removeAttribute("muted");
+    else video.setAttribute("muted", "");
+
+    video.muted = !soundEnabled;
+    if (save) savePreference(soundEnabled);
+    updateButton();
+
+    if (!soundEnabled) return;
+
+    // Call play directly from the click handler so browsers accept the user's gesture.
+    let playback;
+    try { playback = video.play(); } catch (error) {
+      handlePlaybackFailure();
+      return;
+    }
+    if (playback && typeof playback.catch === "function") {
+      playback.catch(handlePlaybackFailure);
+    }
+  };
+
+  let savedPreference = false;
+  try { savedPreference = localStorage.getItem(preferenceKey) === "on"; } catch (error) {}
+  video.volume = 0.75;
+  setSound(savedPreference, false);
+
+  button.addEventListener("click", () => {
+    const enableSound = video.muted || !soundEnabled;
+    setSound(enableSound);
+  });
+
+  // If a saved choice was blocked during autoplay, retry after another user gesture.
+  const resumeAfterInteraction = (event) => {
+    if (!soundEnabled || video.muted || !video.paused || button.contains(event.target)) return;
+    let playback;
+    try { playback = video.play(); } catch (error) {
+      handlePlaybackFailure();
+      return;
+    }
+    if (playback && typeof playback.catch === "function") {
+      playback.catch(handlePlaybackFailure);
+    }
+  };
+  document.addEventListener("pointerdown", resumeAfterInteraction, true);
+  document.addEventListener("keydown", resumeAfterInteraction, true);
+
+  video.addEventListener("volumechange", () => {
+    const actualState = !video.muted;
+    if (actualState !== soundEnabled) {
+      soundEnabled = actualState;
+      updateButton();
+    }
+  });
 })();
 </script>
 
