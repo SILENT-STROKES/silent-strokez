@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff"><title>Achievement Manager | Silent Strokez</title>
+<style>
+:root{--ink:#171717;--muted:#707070;--line:#e7e7e7;--red:#b32929;--soft:#fafafa}
+*{box-sizing:border-box}body{margin:0;background:#f8f8f8;color:var(--ink);font:15px/1.6 Inter,Arial,sans-serif}
+.wrap{width:min(900px,calc(100% - 32px));margin:auto}header{background:#fff;border-bottom:1px solid var(--line)}
+nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+a{color:inherit;text-decoration:none}a:hover{color:var(--red)}main{padding:48px 0 80px}
+h1{font:500 clamp(36px,6vw,58px)/1.05 Georgia,serif;margin:8px 0 12px}
+.muted{color:var(--muted)}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0}
+label{display:block;font-weight:700;font-size:13px;margin:12px 0 6px}
+input,textarea{width:100%;padding:12px;border:1px solid #d8d8d8;border-radius:9px;font:inherit}
+textarea{min-height:100px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,.btn{border:1px solid var(--red);border-radius:24px;padding:10px 17px;background:var(--red);color:white;font-weight:700;cursor:pointer}
+button.secondary,.btn.secondary{background:white;color:var(--ink);border-color:#ccc}
+button.danger{background:white;color:#a11;border-color:#a11}
+.notice{padding:12px;border-radius:9px;background:#f4f4f4;margin-top:12px;overflow-wrap:anywhere}
+.notice.error{background:#fff0f0;color:#9c2222}.notice.success{background:#eff9f0;color:#216b32}
+.item{padding:15px 0;border-top:1px solid var(--line)}.item h3{margin:0}.item p{white-space:pre-wrap;color:var(--muted)}
+.hidden{display:none!important}.eyebrow{font-size:10px;letter-spacing:.18em;color:var(--red);font-weight:800}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav><a href="index.html"><strong>SILENT <span style="color:#b32929">STROKEZ</span></strong></a><a href="achievements.html">View public wall →</a></nav></div></header>
+<main class="wrap">
+<p class="eyebrow">PRIVATE CREATOR TOOL</p><h1>Achievement Manager</h1>
+<p class="muted">Sign in with the authorised Studio owner account to add, edit, publish or remove verified milestones.</p>
+<section id="loginCard" class="card">
+<h2>Owner sign in</h2>
+<form id="loginForm">
+<label for="email">Owner email</label><input id="email" type="email" autocomplete="username" required>
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+<div class="row" style="margin-top:16px"><button id="loginButton">Sign in</button></div>
+</form><div id="loginStatus" class="notice hidden" role="status"></div>
+</section>
+<section id="manager" class="hidden">
+<div class="row" style="justify-content:space-between"><h2>Manage milestones</h2><button class="secondary" id="signOut">Sign out</button></div>
+<div class="card">
+<form id="achievementForm">
+<input id="achievementId" type="hidden">
+<label for="title">Milestone title</label><input id="title" maxlength="120" required>
+<label for="date">Achievement date</label><input id="date" type="date" required>
+<label for="description">Description</label><textarea id="description" maxlength="1200" required></textarea>
+<label style="display:flex;gap:8px;align-items:center;font-weight:500"><input id="published" type="checkbox" checked style="width:auto"> Publish on the public Achievement Wall</label>
+<div class="row" style="margin-top:16px"><button id="saveButton">Save milestone</button><button class="secondary" type="button" id="clearForm">Clear form</button></div>
+</form><div id="saveStatus" class="notice hidden" role="status"></div>
+</div>
+<div class="card"><h2>Saved milestones</h2><div id="list" aria-live="polite"></div></div>
+</section>
+</main><footer>Silent Strokez · Achievement records should be accurate and verified.</footer>
+<script src="./supabase-config.js"></script>
+<script type="module">
+import{createClient}from"https://esm.sh/@supabase/supabase-js@2";
+const cfg=window.SS_CONFIG||{},$=id=>document.getElementById(id);
+const OWNER_EMAIL="sailaksh07@outlook.com";let db=null,user=null,items=[];
+function status(id,msg,type=""){const el=$(id);el.textContent=msg;el.className="notice"+(type?" "+type:"");}
+function clearForm(){$("achievementForm").reset();$("achievementId").value="";$("published").checked=true;}
+function dateLabel(v){return v?new Date(v+"T00:00:00").toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"}):"";}
+async function verify(u){if(!u?.id||u.email?.toLowerCase()!==OWNER_EMAIL)throw Error("This account is not authorised.");const{data,error}=await db.from("creator_studio_owners").select("user_id").eq("user_id",u.id).maybeSingle();if(error)throw error;if(!data)throw Error("Your account is not listed in creator_studio_owners.");}
+function showManager(){ $("loginCard").classList.add("hidden");$("manager").classList.remove("hidden");loadItems();}
+async function loadItems(){const{data,error}=await db.from("studio_achievements").select("id,title,description,achieved_on,is_published").order("achieved_on",{ascending:false});if(error){status("saveStatus","Could not load milestones: "+error.message+". Apply supabase-achievements.sql first.","error");return;}items=data||[];render();}
+function render(){const host=$("list");host.replaceChildren();if(!items.length){const p=document.createElement("p");p.className="muted";p.textContent="No milestones added yet. Add only confirmed achievements.";host.append(p);return;}for(const m of items){const box=document.createElement("article");box.className="item";const h=document.createElement("h3");h.textContent=m.title;const d=document.createElement("small");d.className="muted";d.textContent=dateLabel(m.achieved_on)+" · "+(m.is_published?"Published":"Draft");const p=document.createElement("p");p.textContent=m.description;const actions=document.createElement("div");actions.className="row";const edit=document.createElement("button");edit.className="secondary";edit.textContent="Edit";edit.onclick=()=>{ $("achievementId").value=m.id;$("title").value=m.title;$("date").value=m.achieved_on;$("description").value=m.description;$("published").checked=m.is_published;window.scrollTo({top:0,behavior:"smooth"});};const del=document.createElement("button");del.className="danger";del.textContent="Delete";del.onclick=()=>removeItem(m);actions.append(edit,del);box.append(h,d,p,actions);host.append(box);}}
+async function removeItem(m){if(!confirm('Delete "'+m.title+'"? This cannot be undone.'))return;const{error}=await db.from("studio_achievements").delete().eq("id",m.id);if(error){status("saveStatus","Delete failed: "+error.message,"error");return;}status("saveStatus","Milestone deleted.","success");loadItems();}
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();const b=$("loginButton");b.disabled=true;status("loginStatus","Signing in…");try{const{data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)throw error;user=data.user;await verify(user);showManager();}catch(err){await db.auth.signOut();user=null;status("loginStatus",err.message||"Sign-in failed.","error");}finally{b.disabled=false;}});
+$("achievementForm").addEventListener("submit",async e=>{e.preventDefault();const b=$("saveButton");b.disabled=true;try{if(!user)throw Error("Please sign in again.");const payload={title:$("title").value.trim(),description:$("description").value.trim(),achieved_on:$("date").value,is_published:$("published").checked,created_by:user.id};if(!payload.title||!payload.description||!payload.achieved_on)throw Error("Complete all fields.");const id=$("achievementId").value;const result=id?await db.from("studio_achievements").update(payload).eq("id",id):await db.from("studio_achievements").insert(payload);if(result.error)throw result.error;clearForm();status("saveStatus","Milestone saved.","success");await loadItems();}catch(err){status("saveStatus","Could not save: "+err.message,"error");}finally{b.disabled=false;}});
+$("clearForm").onclick=clearForm;
+$("signOut").onclick=async()=>{await db.auth.signOut();user=null;$("manager").classList.add("hidden");$("loginCard").classList.remove("hidden");status("loginStatus","Signed out.","success");};
+if(!cfg.supabaseUrl||!cfg.supabaseAnonKey){status("loginStatus","Supabase configuration is missing.","error");}else{db=createClient(cfg.supabaseUrl,cfg.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true}});const{data}=await db.auth.getSession();if(data.session){user=data.session.user;try{await verify(user);showManager();}catch{await db.auth.signOut();}}}
+</script></body></html>
