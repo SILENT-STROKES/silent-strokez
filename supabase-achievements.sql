@@ -24,6 +24,12 @@ using (is_published = true or exists (
   select 1 from public.creator_studio_owners o where o.user_id = auth.uid()
 ));
 drop policy if exists "Studio owners can add achievements" on public.studio_achievements;
+-- Register the existing Silent Strokez owner account (no password or secret is stored here).
+insert into public.creator_studio_owners (user_id)
+select id from auth.users
+where lower(email) = lower('sailaksh07@outlook.com')
+on conflict (user_id) do nothing;
+
 create policy "Studio owners can add achievements"
 on public.studio_achievements for insert to authenticated
 with check (created_by = auth.uid() and exists (
