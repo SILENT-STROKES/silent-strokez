@@ -11,6 +11,12 @@ create table if not exists public.studio_achievements (
   updated_at timestamptz not null default now()
 );
 alter table public.studio_achievements enable row level security;
+
+-- Explicit Data API grants; row access remains restricted by RLS.
+grant select on public.studio_achievements to anon, authenticated;
+grant insert, update, delete on public.studio_achievements to authenticated;
+create index if not exists studio_achievements_published_date_idx
+  on public.studio_achievements (is_published, achieved_on desc);
 drop policy if exists "Public can read published achievements" on public.studio_achievements;
 create policy "Public can read published achievements"
 on public.studio_achievements for select to anon, authenticated
