@@ -294,8 +294,8 @@
       background: linear-gradient(
         90deg,
         #111,
-        #b00000,
-        #e00000
+        #176b45,
+        #22a06b
       );
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -315,7 +315,7 @@
       background:
         radial-gradient(
           circle at 15% 25%,
-          rgba(180,0,0,.10),
+          rgba(23,107,69,.10),
           transparent 30%
         ),
         linear-gradient(
@@ -337,7 +337,7 @@
       background:
         radial-gradient(
           circle,
-          rgba(192,0,0,.08),
+          rgba(23,107,69,.08),
           transparent 70%
         );
       pointer-events: none;
@@ -393,8 +393,8 @@
         linear-gradient(
           100deg,
           #111,
-          #b00000,
-          #e00000
+          #176b45,
+          #22a06b
         );
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -708,8 +708,8 @@
         linear-gradient(
           90deg,
           #111,
-          #b00000,
-          #e00000
+          #176b45,
+          #22a06b
         );
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -751,7 +751,7 @@
       flex-shrink: 0;
       border-radius: 50%;
       background: #c00000;
-      box-shadow: 0 0 0 5px rgba(192,0,0,.10);
+      box-shadow: 0 0 0 5px rgba(23,107,69,.10);
       animation: statusPulse 2s infinite;
     }
 
@@ -2101,11 +2101,11 @@ body.bw .video-more-button:hover {
     #community .community-card { position: relative; overflow: hidden; border: 1px solid #e5e5e5; border-radius: 26px; padding: 36px; background: #fff; display: flex; flex-direction: column; gap: 25px; transition: transform .35s ease, box-shadow .35s ease; }
     #community .community-card:hover { transform: translateY(-6px); box-shadow: 0 25px 60px rgba(0,0,0,.08); }
     #community .community-card::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; }
-    #community .community-youtube::before { background: #e00000; }
+    #community .community-youtube::before { background: #22a06b; }
     #community .community-instagram::before { background: linear-gradient(90deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5); }
     #community .community-platform-top { display: flex; align-items: center; gap: 15px; }
     #community .community-icon { width: 52px; height: 52px; border-radius: 15px; display: grid; place-items: center; color: #fff; flex-shrink: 0; font-size: 25px; font-weight: 800; }
-    #community .community-youtube .community-icon { background: #e00000; }
+    #community .community-youtube .community-icon { background: #22a06b; }
     #community .community-instagram .community-icon { background: linear-gradient(45deg,#fa7e1e,#d62976,#962fbf); }
     #community .community-platform-name { font-size: 10px; font-weight: 800; letter-spacing: 3px; color: #888; }
     #community .community-handle { font-size: 15px; font-weight: 700; overflow-wrap: anywhere; }
@@ -2117,10 +2117,10 @@ body.bw .video-more-button:hover {
     #community .community-milestone-text strong { color: #111; }
     #community .community-progress { height: 8px; border-radius: 10px; background: #eee; overflow: hidden; }
     #community .community-progress-bar { width: 0; height: 100%; border-radius: 10px; transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
-    #community .community-youtube .community-progress-bar { background: #e00000; }
+    #community .community-youtube .community-progress-bar { background: #22a06b; }
     #community .community-instagram .community-progress-bar { background: linear-gradient(90deg,#fa7e1e,#d62976,#962fbf); }
     #community .community-button { display: inline-flex; align-items: center; justify-content: center; align-self: flex-start; min-height: 46px; padding: 0 20px; border-radius: 30px; background: #111; border: 1px solid #111; color: #fff; font-size: 10px; font-weight: 800; letter-spacing: 1px; transition: .25s ease; }
-    #community .community-youtube .community-button { background: #e00000; border-color: #e00000; }
+    #community .community-youtube .community-button { background: #22a06b; border-color: #22a06b; }
     #community .community-instagram .community-button { background: linear-gradient(45deg,#fa7e1e,#d62976,#962fbf); border-color: transparent; }
     #community .community-button:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,.12); }
     body.bw #community { background: #eee; }
@@ -2148,7 +2148,7 @@ body.bw .video-more-button:hover {
     #drawing-pad .draw-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 13px; }
     #drawing-pad .draw-hint { color: #888; font-size: 11px; }
     #drawing-pad .draw-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    #drawing-pad .draw-btn.primary { background: #e00000; color: #fff; border-color: #e00000; }
+    #drawing-pad .draw-btn.primary { background: #22a06b; color: #fff; border-color: #22a06b; }
     #drawing-pad .draw-btn.primary:hover { background: #b90000; }
     body.bw #drawing-pad { background: #e9e9e9; }
     @media (max-width: 600px) { #drawing-pad { padding: 72px 0; } #drawing-pad .draw-workspace { padding: 10px; border-radius: 15px; } #drawing-pad canvas { height: 340px; } #drawing-pad .draw-toolbar { align-items: flex-start; } #drawing-pad .draw-tool-group { width: 100%; } #drawing-pad .draw-bottom { align-items: flex-start; flex-direction: column; } }
@@ -2284,19 +2284,19 @@ body.bw .video-more-button:hover {
     /* Silent Strokez social links — clean white and red identity */
     .ss-social-premium { background:#fff; padding:clamp(64px,8vw,104px) 0; }
     .ss-social-premium .social-header { max-width:720px; margin:0 auto 38px; text-align:center; }
-    .ss-social-premium .social-header h2 strong { color:#e00000; }
+    .ss-social-premium .social-header h2 strong { color:#22a06b; }
     .ss-social-intro { max-width:570px; margin:14px auto 0; color:#686868; font-size:14px; line-height:1.8; }
     .ss-social-grid { grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px; align-items:stretch; }
     .ss-social-card { position:relative; min-width:0; min-height:255px; padding:25px 18px 21px; border:1px solid #ededed; border-radius:18px; background:#fff; box-shadow:0 8px 26px rgba(20,20,20,.035); text-decoration:none; overflow:hidden; }
-    .ss-social-card::before { content:""; position:absolute; inset:0 auto auto 0; width:100%; height:3px; background:#e00000; transform:scaleX(0); transform-origin:left; transition:transform .25s ease; }
+    .ss-social-card::before { content:""; position:absolute; inset:0 auto auto 0; width:100%; height:3px; background:#22a06b; transform:scaleX(0); transform-origin:left; transition:transform .25s ease; }
     .ss-social-card:hover::before { transform:scaleX(1); }
     .ss-social-card:hover { border-color:#f0bcbc; background:#fffafa; box-shadow:0 16px 34px rgba(160,0,0,.08); transform:translateY(-6px); }
     .ss-social-icon { width:48px; height:48px; display:grid; place-items:center; border-radius:15px; background:#fff0f0; color:#d90000; font-size:25px; font-weight:850; margin-bottom:13px; }
-    .ss-social-platform { color:#e00000!important; font-size:9px!important; font-weight:800; letter-spacing:1.5px; line-height:1.4; }
+    .ss-social-platform { color:#22a06b!important; font-size:9px!important; font-weight:800; letter-spacing:1.5px; line-height:1.4; }
     .ss-social-card strong { color:#171717; font-size:17px; letter-spacing:-.3px; }
     .ss-social-card .ss-social-description { min-height:48px; color:#777; font-size:11px; line-height:1.65; }
     .ss-social-action { display:flex; align-items:center; justify-content:space-between; width:100%; margin-top:9px; padding-top:13px; border-top:1px solid #f0e5e5; color:#222!important; font-size:11px!important; font-weight:750; }
-    .ss-social-action b { color:#e00000; font-size:17px; transition:transform .2s ease; }
+    .ss-social-action b { color:#22a06b; font-size:17px; transition:transform .2s ease; }
     .ss-social-card:hover .ss-social-action b { transform:translate(2px,-2px); }
     .ss-social-footnote { margin:25px 0 0; text-align:center; color:#999; font-size:11px; letter-spacing:.4px; }
     @media(max-width:1100px) { .ss-social-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
@@ -2316,25 +2316,25 @@ body.bw .video-more-button:hover {
     #community.ss-community-premium .community-heading { max-width:760px; margin:0 auto 52px; text-align:center; }
     #community.ss-community-premium .community-heading .section-label { color:#d90000; }
     #community.ss-community-premium .community-heading .section-label { display:inline-flex; align-items:center; justify-content:center; gap:10px; font-size:9px; font-weight:800; letter-spacing:2.8px; }
-    #community.ss-community-premium .community-heading .section-label::before { content:""; display:inline-block; width:22px; height:1px; flex:0 0 22px; background:#e00000; }
-    #community.ss-community-premium .community-heading .section-title strong { color:#e00000; }
+    #community.ss-community-premium .community-heading .section-label::before { content:""; display:inline-block; width:22px; height:1px; flex:0 0 22px; background:#22a06b; }
+    #community.ss-community-premium .community-heading .section-title strong { color:#22a06b; }
     #community.ss-community-premium .community-heading p { max-width:610px; margin:17px auto 0; color:#686868; line-height:1.8; font-size:14px; }
     #community.ss-community-premium .community-total { display:inline-flex; flex-direction:column; align-items:center; gap:5px; margin-top:30px; padding:20px 38px 17px; border:1px solid #f0dada; border-radius:20px; background:linear-gradient(145deg,#fff,#fff8f8); box-shadow:0 10px 30px rgba(160,0,0,.045); }
-    #community.ss-community-premium .community-total-number { color:#e00000; font-size:clamp(48px,7vw,76px); font-weight:850; letter-spacing:-4px; line-height:1; }
+    #community.ss-community-premium .community-total-number { color:#22a06b; font-size:clamp(48px,7vw,76px); font-weight:850; letter-spacing:-4px; line-height:1; }
     #community.ss-community-premium .community-total-caption { color:#222; font-size:10px; font-weight:850; letter-spacing:2.5px; }
     .ss-community-total-note { color:#999; font-size:11px; }
     #community.ss-community-premium .community-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; }
     #community.ss-community-premium .community-card { gap:26px; padding:clamp(24px,3vw,36px); border:1px solid #eee; border-radius:22px; background:#fff; box-shadow:0 12px 36px rgba(0,0,0,.045); }
     #community.ss-community-premium .community-card:hover { border-color:#f0caca; box-shadow:0 20px 48px rgba(150,0,0,.075); }
-    #community.ss-community-premium .community-youtube::before { height:4px; background:#e00000; }
-    #community.ss-community-premium .community-instagram::before { height:4px; background:#e00000; }
+    #community.ss-community-premium .community-youtube::before { height:4px; background:#22a06b; }
+    #community.ss-community-premium .community-instagram::before { height:4px; background:#22a06b; }
     .ss-community-card-top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
     #community.ss-community-premium .community-platform-top { gap:13px; min-width:0; }
     #community.ss-community-premium .community-icon { width:50px; height:50px; border-radius:15px; }
     #community.ss-community-premium .community-icon svg { width:27px; height:27px; display:block; }
-    #community.ss-community-premium .community-youtube .community-icon { background:#e00000; }
-    #community.ss-community-premium .community-instagram .community-icon { background:linear-gradient(135deg,#e00000,#ff5555); }
-    #community.ss-community-premium .community-platform-name { color:#e00000; font-size:9px; letter-spacing:2px; }
+    #community.ss-community-premium .community-youtube .community-icon { background:#22a06b; }
+    #community.ss-community-premium .community-instagram .community-icon { background:linear-gradient(135deg,#22a06b,#ff5555); }
+    #community.ss-community-premium .community-platform-name { color:#22a06b; font-size:9px; letter-spacing:2px; }
     #community.ss-community-premium .community-handle { color:#191919; font-size:13px; }
     .ss-community-platform-tag { flex-shrink:0; padding:7px 9px; border:1px solid #f1dddd; border-radius:30px; color:#b50000; background:#fff8f8; font-size:8px; font-weight:800; letter-spacing:1px; }
     #community.ss-community-premium .community-stat-row { gap:12px; }
@@ -2343,14 +2343,14 @@ body.bw .video-more-button:hover {
     #community.ss-community-premium .community-stat-label { color:#888; font-size:9px; letter-spacing:1.5px; }
     #community.ss-community-premium .community-milestone { gap:11px; }
     #community.ss-community-premium .community-milestone-text { align-items:center; font-size:11px; }
-    #community.ss-community-premium .community-milestone-text strong { color:#e00000; }
-    .ss-community-percent { color:#e00000; font-weight:850; }
+    #community.ss-community-premium .community-milestone-text strong { color:#22a06b; }
+    .ss-community-percent { color:#22a06b; font-weight:850; }
     #community.ss-community-premium .community-progress { height:7px; background:#f1e7e7; }
     #community.ss-community-premium .community-youtube .community-progress-bar,
-    #community.ss-community-premium .community-instagram .community-progress-bar { background:#e00000; }
+    #community.ss-community-premium .community-instagram .community-progress-bar { background:#22a06b; }
     .ss-community-progress-caption { color:#999; font-size:10px; }
-    #community.ss-community-premium .community-button { align-self:stretch; gap:10px; min-height:48px; border-radius:12px; background:#e00000; border-color:#e00000; font-size:9px; letter-spacing:1.1px; }
-    #community.ss-community-premium .community-instagram .community-button { background:#e00000; border-color:#e00000; }
+    #community.ss-community-premium .community-button { align-self:stretch; gap:10px; min-height:48px; border-radius:12px; background:#22a06b; border-color:#22a06b; font-size:9px; letter-spacing:1.1px; }
+    #community.ss-community-premium .community-instagram .community-button { background:#22a06b; border-color:#22a06b; }
     #community.ss-community-premium .community-button:hover { background:#b90000; border-color:#b90000; }
     .ss-community-disclaimer { margin:25px 0 0; color:#999; text-align:center; font-size:11px; line-height:1.7; }
     body.bw #community.ss-community-premium { background:#fff; }
@@ -3110,6 +3110,13 @@ body.bw .video-more-button:hover {
     }
   }
 </style>
+
+<style id="silent-strokez-premium-green-theme">
+:root{--ss-forest:#145a3a;--ss-green:#176b45;--ss-emerald:#22a06b;--ss-mint:#eaf5ee;--ss-line:#dce9df}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #22a06b!important;outline-offset:3px!important}
+::selection{background:#176b45!important;color:#fff!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
 </head>
 
 
@@ -3167,6 +3174,8 @@ body.bw .video-more-button:hover {
         <a href="#home">Home</a>
         <a href="#about">About</a>
         <a href="gallery.html">Gallery</a>
+        <a href="achievements.html">Achievements</a>
+        <a href="identity.html">Digital Identity</a>
         <a href="#videos">Videos</a>
         <a href="#blog">Blog</a> 
         <a href="drawing-pad.html">Drawing Pad</a>
@@ -3983,7 +3992,7 @@ body.bw .video-more-button:hover {
             <div class="ss-community-card-top">
               <div class="community-platform-top">
                 <div class="community-icon ss-community-youtube-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><rect x="1.5" y="4.5" width="21" height="15" rx="4.2" fill="#fff"/><path d="M10 8.3v7.4l6.2-3.7L10 8.3z" fill="#e00000"/></svg>
+                  <svg viewBox="0 0 24 24"><rect x="1.5" y="4.5" width="21" height="15" rx="4.2" fill="#fff"/><path d="M10 8.3v7.4l6.2-3.7L10 8.3z" fill="#22a06b"/></svg>
                 </div>
                 <div><div class="community-platform-name">YOUTUBE</div><div class="community-handle">@sailaksh_drawin_7_official</div></div>
               </div>
